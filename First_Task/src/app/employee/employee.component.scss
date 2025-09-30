@@ -1,0 +1,158 @@
+.container {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  font-family: 'Roboto', sans-serif;
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #2c3e50;
+      letter-spacing: 0.5px;
+    }
+
+    button {
+      background: linear-gradient(135deg, #1976d2, #2196f3);
+      color: #fff;
+      font-weight: 500;
+      border-radius: 8px;
+      padding: 8px 20px;
+      transition: 0.3s;
+      box-shadow: 0 3px 8px rgba(25, 118, 210, 0.3);
+
+      &:hover {
+        background: linear-gradient(135deg, #1565c0, #1e88e5);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(21, 101, 192, 0.4);
+      }
+    }
+  }
+
+
+  mat-form-field {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .table-wrapper {
+    max-height: 400px;
+    overflow-y: auto;
+    border-radius: 8px;
+
+    ::ng-deep table.mat-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 600px;
+
+      th.mat-header-cell {
+        background-color: #1976d2;
+        color: #fff;
+        font-weight: 600;
+        text-transform: uppercase;
+        padding: 12px 15px;
+        position: sticky;
+        top: 0;
+        z-index: 1;
+      }
+
+      td.mat-cell {
+        padding: 12px 15px;
+        color: #34495e;
+        vertical-align: middle; 
+      }
+
+      tr.mat-row:hover {
+        background-color: #f5f5f5;
+      }
+    }
+  }
+
+  
+  td.mat-column-actions {
+    display: flex;
+    align-items: center;      //  ensures vertical alignment
+    justify-content: flex-start;
+    gap: 10px;
+    vertical-align: middle;   // aligns with other cells
+  }
+
+  td.mat-column-actions button {
+    padding: 6px;
+    border-radius: 6px;
+    background: transparent !important;
+    box-shadow: none;
+    transition: transform 0.2s ease;
+  }
+
+  td.mat-column-actions button:first-child {
+    color: #1976d2 !important; // Edit (blue)
+  }
+
+  td.mat-column-actions button:last-child {
+    color: #d32f2f !important; //  Delete (red)
+  }
+
+  td.mat-column-actions button:hover {
+    transform: scale(1.1);
+  }
+
+  td.mat-column-actions mat-icon {
+    font-size: 20px !important;
+  }
+
+  .custom-header th {
+    color: #1976d2 !important;
+    font-size: larger;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+
+  .paginator-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+
+    ::ng-deep .mat-paginator {
+      font-size: 14px;
+
+      .mat-paginator-range-label {
+        font-weight: 500;
+        color: #34495e;
+      }
+
+      .mat-paginator-icon {
+        color: #1976d2;
+      }
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .header {
+      flex-direction: column;
+      align-items: flex-start;
+
+      h2 {
+        margin-bottom: 10px;
+      }
+    }
+
+    table {
+      min-width: 100%;
+
+      td.mat-cell,
+      th.mat-header-cell {
+        padding: 8px 10px;
+      }
+    }
+  }
+}

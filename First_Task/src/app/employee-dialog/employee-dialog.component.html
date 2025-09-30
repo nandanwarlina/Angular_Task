@@ -1,0 +1,78 @@
+<div class="dialog-header">
+  <h2>{{ data ? 'Edit' : 'Add' }} Employee</h2>
+  <button mat-icon-button class="close-btn" (click)="close()" aria-label="Close">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<form [formGroup]="employeeForm">
+  <div mat-dialog-content>
+
+    <!-- Name -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="name" />
+      <mat-error *ngIf="employeeForm.get('name')?.hasError('required')">Name is required</mat-error>
+    </mat-form-field>
+
+    <!-- Email -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email" />
+      <mat-error *ngIf="employeeForm.get('email')?.hasError('required')">Email is required</mat-error>
+    </mat-form-field>
+
+    <!-- Mobile -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Mobile</mat-label>
+      <input matInput formControlName="mobile" />
+      <mat-error *ngIf="employeeForm.get('mobile')?.hasError('required')">Mobile is required</mat-error>
+    </mat-form-field>
+
+    <!-- Country Dropdown -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Country</mat-label>
+      <mat-select formControlName="country">
+
+        <!-- Loading Spinner -->
+        <mat-option *ngIf="loadingCountries$ | async" disabled>
+          <mat-spinner diameter="20"></mat-spinner> Loading...
+        </mat-option>
+
+        <!-- Error Message -->
+        <mat-option *ngIf="(countriesError$ | async) as error" disabled>
+          ⚠️ {{ error }}
+        </mat-option>
+
+        <!-- Country List -->
+        <mat-option *ngFor="let c of countries$ | async" [value]="c">
+          {{ c }}
+        </mat-option>
+
+      </mat-select>
+      <mat-error *ngIf="employeeForm.get('country')?.hasError('required')">
+        Country is required
+      </mat-error>
+    </mat-form-field>
+
+    <!-- State -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>State</mat-label>
+      <input matInput formControlName="state" />
+      <mat-error *ngIf="employeeForm.get('state')?.hasError('required')">State is required</mat-error>
+    </mat-form-field>
+
+    <!-- District -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>District</mat-label>
+      <input matInput formControlName="district" />
+      <mat-error *ngIf="employeeForm.get('district')?.hasError('required')">District is required</mat-error>
+    </mat-form-field>
+
+  </div>
+
+  <mat-dialog-actions>
+    <button mat-button type="button" (click)="close()">Cancel</button>
+    <button mat-button color="primary" type="submit" (click)="save()">Save</button>
+  </mat-dialog-actions>
+</form>
